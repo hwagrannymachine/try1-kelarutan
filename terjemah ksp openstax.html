@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 15: Kesetimbangan Asam-Basa dan Kelarutan</title>
+    <!-- Font Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- KaTeX untuk rumus matematika -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+            onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: #3a2a2a;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 40%, #fce4ec 100%);
+            background-attachment: fixed;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 45px 50px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(200, 80, 120, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        h1 {
+            color: #ad1457;
+            font-size: 1.9em;
+            font-weight: 700;
+            border-bottom: 4px solid #e91e63;
+            padding-bottom: 14px;
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+        h2 {
+            color: #c2185b;
+            font-size: 1.4em;
+            font-weight: 600;
+            margin: 35px 0 15px;
+            padding-left: 14px;
+            border-left: 5px solid #e91e63;
+        }
+        h3 {
+            color: #d81b60;
+            font-size: 1.15em;
+            font-weight: 600;
+            margin: 25px 0 10px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            padding: 18px 22px;
+            border-radius: 10px;
+            border-left: 5px solid #e91e63;
+            margin: 20px 0;
+        }
+        .highlight-box strong {
+            color: #ad1457;
+        }
+        .learning-objectives {
+            background: #fff0f5;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #f8bbd0;
+        }
+        .learning-objectives h4 {
+            color: #c2185b;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        .learning-objectives ul {
+            margin-left: 20px;
+        }
+        .learning-objectives li {
+            margin-bottom: 6px;
+        }
+        /* Navigasi sub-bab */
+        .subchapter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff0f5, #fce4ec);
+            border-radius: 12px;
+            border: 1px solid #f8bbd0;
+        }
+        .subchapter-nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #e91e63;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(233, 30, 99, 0.3);
+        }
+        .subchapter-nav a:hover {
+            background: #ad1457;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+        .subchapter-nav a.active {
+            background: #ad1457;
+            box-shadow: 0 5px 15px rgba(173, 20, 87, 0.5);
+        }
+        /* Gaya untuk contoh soal */
+        .example-box {
+            background: #fffafb;
+            border: 1px solid #f8bbd0;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+        .example-box .example-title {
+            color: #c2185b;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        .solution {
+            background: #fff5f7;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #f48fb1;
+        }
+        .solution strong {
+            color: #ad1457;
+        }
+        /* Tabel ICE */
+        .ice-table {
+            border-collapse: collapse;
+            margin: 15px auto;
+            font-size: 0.95em;
+        }
+        .ice-table th, .ice-table td {
+            border: 1px solid #e0b0c0;
+            padding: 8px 14px;
+            text-align: center;
+        }
+        .ice-table th {
+            background: #fce4ec;
+            color: #ad1457;
+        }
+        /* Rumus kimia */
+        .katex { font-size: 1.05em; }
+        .katex-display { margin: 15px 0; overflow-x: auto; overflow-y: hidden; }
+        /* Footer */
+        .footer {
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid #f8bbd0;
+            text-align: center;
+            color: #b07585;
+            font-size: 0.85em;
+        }
+        .footer a {
+            color: #c2185b;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        /* Daftar */
+        ul, ol {
+            margin: 10px 0 15px 25px;
+        }
+        li {
+            margin-bottom: 7px;
+        }
+        /* Responsif */
+        @media (max-width: 600px) {
+            .container { padding: 25px 20px; }
+            h1 { font-size: 1.5em; }
+            h2 { font-size: 1.2em; }
+            .subchapter-nav { flex-direction: column; }
+            .subchapter-nav a { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bab 15: Kesetimbangan Asam-Basa dan Kelarutan</h1>
+
+        <!-- ================= PENDAHULUAN ================= -->
+        <section id="pendahuluan">
+            <h2>Pendahuluan</h2>
+            <p>
+                Dalam bab-bab sebelumnya, kita telah mempelajari konsep kesetimbangan kimia dan bagaimana
+                prinsip Le Châtelier digunakan untuk memprediksi arah pergeseran kesetimbangan. Pada bab ini,
+                kita akan memperluas pemahaman tersebut ke dalam sistem yang melibatkan dua kelas reaksi
+                penting: <strong>kesetimbangan kelarutan</strong> dan <strong>asam-basa Lewis</strong>.
+            </p>
+            <p>
+                Banyak proses alam dan teknologi yang bergantung pada kelarutan senyawa ionik yang sukar
+                larut, mulai dari pembentukan kerangka karang di lautan hingga proses pengolahan air limbah.
+                Demikian pula, konsep asam dan basa Lewis memberikan kerangka kerja yang lebih luas untuk
+                memahami reaksi yang melibatkan transfer pasangan elektron, termasuk pembentukan ion kompleks.
+            </p>
+            <p>
+                Bab ini juga akan membahas <strong>kesetimbangan kopel</strong>, yaitu sistem di mana dua atau
+                lebih reaksi kesetimbangan saling terkait melalui spesi yang sama. Pemahaman tentang
+                kesetimbangan kopel sangat penting untuk menjelaskan fenomena seperti pembentukan rongga gigi,
+                korosi logam, dan dampak pengasaman laut terhadap terumbu karang.
+            </p>
+            <div class="highlight-box">
+                <strong>Pertanyaan kunci:</strong> Bagaimana kita dapat memprediksi apakah suatu senyawa akan
+                mengendap dari larutan? Bagaimana kelarutan suatu senyawa berubah ketika kondisi lingkungan
+                (seperti pH) berubah? Dan bagaimana reaksi-reaksi yang tampaknya terpisah sebenarnya saling
+                memengaruhi satu sama lain?
+            </div>
+        </section>
+
+        <!-- ================= NAVIGASI SUB-BAB ================= -->
+        <nav class="subchapter-nav">
+            <a href="#sub-15-1" class="active">15.1 Pengendapan dan Pelarutan</a>
+            <a href="#sub-15-2">15.2 Asam dan Basa Lewis</a>
+            <a href="#sub-15-3">15.3 Kesetimbangan Kopel</a>
+        </nav>
+
+        <!-- ================= 15.1 PENGENDAPAN DAN PELARUTAN ================= -->
+        <section id="sub-15-1">
+            <h2>15.1 Pengendapan dan Pelarutan</h2>
+
+            <div class="learning-objectives">
+                <h4>Tujuan Pembelajaran</h4>
+                <ul>
+                    <li>Menulis persamaan kimia dan ekspresi kesetimbangan yang merepresentasikan kesetimbangan kelarutan.</li>
+                    <li>Melakukan perhitungan kesetimbangan yang melibatkan kelarutan, ekspresi kesetimbangan, dan konsentrasi zat terlarut.</li>
+                </ul>
+            </div>
+
+            <p>
+                Kesetimbangan kelarutan terbentuk ketika laju pelarutan dan pengendapan suatu spesi zat
+                terlarut terjadi pada laju yang sama. Kesetimbangan ini mendasari banyak proses alami dan
+                teknologi, mulai dari pembusukan gigi hingga pemurnian air. Pemahaman tentang faktor-faktor
+                yang memengaruhi kelarutan senyawa sangat penting untuk pengelolaan proses-proses tersebut
+                secara efektif. Bagian ini menerapkan konsep dan alat kesetimbangan yang telah diperkenalkan
+                sebelumnya pada sistem yang melibatkan pelarutan dan pengendapan.
+            </p>
+
+            <h3>Hasil Kali Kelarutan</h3>
+            <p>
+                Ingat kembali dari bab tentang larutan bahwa kelarutan suatu zat dapat bervariasi dari
+                praktis nol (tidak larut atau sukar larut) hingga tak terhingga (dapat bercampur). Zat
+                terlarut dengan kelarutan terbatas dapat menghasilkan larutan jenuh ketika ditambahkan ke
+                pelarut dalam jumlah melebihi kelarutannya, menghasilkan campuran heterogen antara larutan
+                jenuh dan zat terlarut berlebih yang tidak larut. Sebagai contoh, larutan jenuh perak klorida
+                adalah larutan di mana kesetimbangan berikut telah terbentuk:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{AgCl}(s) \rightleftharpoons \text{Ag}^+(aq) + \text{Cl}^-(aq) $$
+            </p>
+            <p>
+                Dalam larutan ini, kelebihan padatan AgCl melarut dan terdisosiasi menghasilkan ion Ag⁺ dan
+                Cl⁻ dalam air pada laju yang sama dengan laju ion-ion tersebut bergabung dan mengendap
+                membentuk padatan AgCl. Karena perak klorida adalah garam yang sukar larut, konsentrasi
+                kesetimbangan ion-ion terlarutnya dalam larutan relatif rendah.
+            </p>
+            <p>
+                Konstanta kesetimbangan untuk kesetimbangan kelarutan seperti ini disebut <strong>konstanta
+                hasil kali kelarutan, K<sub>sp</sub></strong>, dalam hal ini:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{AgCl}(s) \rightleftharpoons \text{Ag}^+(aq) + \text{Cl}^-(aq) \qquad K_{sp} = [\text{Ag}^+(aq)][\text{Cl}^-(aq)] $$
+            </p>
+            <p>
+                Ingat bahwa hanya gas dan zat terlarut yang direpresentasikan dalam ekspresi konstanta
+                kesetimbangan, sehingga K<sub>sp</sub> tidak mencakup suku untuk AgCl yang tidak larut.
+            </p>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.1 — Menulis Persamaan dan Hasil Kali Kelarutan</div>
+                <p>Tulislah persamaan pelarutan dan ekspresi hasil kali kelarutan untuk setiap senyawa ionik yang sedikit larut berikut:</p>
+                <p>(a) AgI, perak iodida, padatan dengan sifat antiseptik</p>
+                <p>(b) CaCO₃, kalsium karbonat, bahan aktif dalam banyak antasida kunyah</p>
+                <p>(c) Mg(OH)₂, magnesium hidroksida, bahan aktif dalam Milk of Magnesia</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    (a) $\text{AgI}(s) \rightleftharpoons \text{Ag}^+(aq) + \text{I}^-(aq)$; $K_{sp} = [\text{Ag}^+][\text{I}^-]$<br>
+                    (b) $\text{CaCO}_3(s) \rightleftharpoons \text{Ca}^{2+}(aq) + \text{CO}_3^{2-}(aq)$; $K_{sp} = [\text{Ca}^{2+}][\text{CO}_3^{2-}]$<br>
+                    (c) $\text{Mg(OH)}_2(s) \rightleftharpoons \text{Mg}^{2+}(aq) + 2\text{OH}^-(aq)$; $K_{sp} = [\text{Mg}^{2+}][\text{OH}^-]^2$
+                </div>
+            </div>
+
+            <h3>K<sub>sp</sub> dan Kelarutan</h3>
+            <p>
+                K<sub>sp</sub> suatu senyawa ionik yang sedikit larut dapat dihubungkan secara sederhana
+                dengan kelarutan terukurnya, asalkan proses pelarutan hanya melibatkan disosiasi dan
+                solvasi. Untuk kasus seperti ini, seseorang dapat menurunkan nilai K<sub>sp</sub> dari
+                kelarutan yang diberikan, atau sebaliknya. Perhitungan semacam ini paling mudah dilakukan
+                menggunakan <strong>kelarutan molar</strong> senyawa, yang diukur sebagai mol zat terlarut
+                yang larut per liter larutan jenuh.
+            </p>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.2 — Perhitungan K<sub>sp</sub> dari Konsentrasi Kesetimbangan</div>
+                <p>Fluorit, CaF₂, adalah padatan yang sedikit larut yang melarut menurut persamaan:</p>
+                <p style="text-align:center;">$$ \text{CaF}_2(s) \rightleftharpoons \text{Ca}^{2+}(aq) + 2\text{F}^-(aq) $$</p>
+                <p>Konsentrasi Ca²⁺ dalam larutan jenuh CaF₂ adalah $2{,}15 \times 10^{-4}$ M. Hitunglah K<sub>sp</sub>-nya.</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    Berdasarkan stoikiometri persamaan pelarutan, molaritas ion fluorida dalam larutan CaF₂ sama dengan dua kali molaritas ion kalsiumnya:
+                    $$ [\text{F}^-] = 2 \times (2{,}15 \times 10^{-4}\ \text{M}) = 4{,}30 \times 10^{-4}\ \text{M} $$
+                    Substitusikan konsentrasi ion ke dalam ekspresi K<sub>sp</sub>:
+                    $$ K_{sp} = [\text{Ca}^{2+}][\text{F}^-]^2 = (2{,}15 \times 10^{-4})(4{,}30 \times 10^{-4})^2 = 3{,}98 \times 10^{-11} $$
+                </div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.3 — Penentuan Kelarutan Molar dari K<sub>sp</sub></div>
+                <p>K<sub>sp</sub> tembaga(I) bromida, CuBr, adalah $6{,}3 \times 10^{-9}$. Hitunglah kelarutan molarnya.</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    Persamaan pelarutan dan ekspresi hasil kali kelarutan:
+                    $$ \text{CuBr}(s) \rightleftharpoons \text{Cu}^+(aq) + \text{Br}^-(aq) \qquad K_{sp} = [\text{Cu}^+][\text{Br}^-] $$
+                    Mengikuti pendekatan ICE:
+                    <table class="ice-table">
+                        <tr><th></th><th>CuBr(s)</th><th>⇌</th><th>Cu⁺(aq)</th><th>+</th><th>Br⁻(aq)</th></tr>
+                        <tr><td><strong>I</strong></td><td></td><td></td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td><strong>C</strong></td><td></td><td></td><td>+x</td><td></td><td>+x</td></tr>
+                        <tr><td><strong>E</strong></td><td></td><td></td><td>x</td><td></td><td>x</td></tr>
+                    </table>
+                    Substitusi dan penyelesaian:
+                    $$ 6{,}3 \times 10^{-9} = (x)(x) = x^2 \implies x = 7{,}9 \times 10^{-5}\ \text{M} $$
+                    Jadi, kelarutan molar CuBr adalah $7{,}9 \times 10^{-5}$ M.
+                </div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.4 — Penentuan Kelarutan Molar dari K<sub>sp</sub> (Ca(OH)₂)</div>
+                <p>K<sub>sp</sub> kalsium hidroksida, Ca(OH)₂, adalah $1{,}3 \times 10^{-6}$. Hitunglah kelarutan molarnya.</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    $$ \text{Ca(OH)}_2(s) \rightleftharpoons \text{Ca}^{2+}(aq) + 2\text{OH}^-(aq) \qquad K_{sp} = [\text{Ca}^{2+}][\text{OH}^-]^2 $$
+                    Tabel ICE:
+                    <table class="ice-table">
+                        <tr><th></th><th>Ca(OH)₂(s)</th><th>⇌</th><th>Ca²⁺(aq)</th><th>+</th><th>2OH⁻(aq)</th></tr>
+                        <tr><td><strong>I</strong></td><td></td><td></td><td>0</td><td></td><td>0</td></tr>
+                        <tr><td><strong>C</strong></td><td></td><td></td><td>+x</td><td></td><td>+2x</td></tr>
+                        <tr><td><strong>E</strong></td><td></td><td></td><td>x</td><td></td><td>2x</td></tr>
+                    </table>
+                    $$ 1{,}3 \times 10^{-6} = (x)(2x)^2 = 4x^3 \implies x = \sqrt[3]{\frac{1{,}3 \times 10^{-6}}{4}} = 6{,}9 \times 10^{-3}\ \text{M} $$
+                    Kelarutan molar Ca(OH)₂ adalah $6{,}9 \times 10^{-3}$ M.
+                </div>
+            </div>
+
+            <h3>Memprediksi Pengendapan</h3>
+            <p>
+                Persamaan yang menggambarkan kesetimbangan antara padatan kalsium karbonat dan ion-ion
+                terlarutnya adalah:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{CaCO}_3(s) \rightleftharpoons \text{Ca}^{2+}(aq) + \text{CO}_3^{2-}(aq) \qquad K_{sp} = [\text{Ca}^{2+}][\text{CO}_3^{2-}] = 8{,}7 \times 10^{-9} $$
+            </p>
+            <p>
+                Penting untuk disadari bahwa kesetimbangan ini terbentuk dalam larutan berair apa pun yang
+                mengandung ion Ca²⁺ dan CO₃²⁻, bukan hanya dalam larutan yang dibentuk dengan menjenuhkan
+                air dengan kalsium karbonat. Jika konsentrasi ion kalsium dan karbonat dalam campuran tidak
+                menghasilkan hasil bagi reaksi, Q<sub>sp</sub>, yang melebihi hasil kali kelarutan,
+                K<sub>sp</sub>, maka tidak akan terjadi pengendapan. Jika konsentrasi ion menghasilkan hasil
+                bagi reaksi yang lebih besar dari hasil kali kelarutan, maka pengendapan akan terjadi,
+                menurunkan konsentrasi tersebut hingga kesetimbangan terbentuk (Q<sub>sp</sub> = K<sub>sp</sub>).
+            </p>
+            <div class="highlight-box">
+                <strong>Aturan prediksi pengendapan:</strong><br>
+                • <strong>Q<sub>sp</sub> &lt; K<sub>sp</sub></strong>: reaksi berlangsung ke arah maju (larutan belum jenuh; tidak ada pengendapan)<br>
+                • <strong>Q<sub>sp</sub> &gt; K<sub>sp</sub></strong>: reaksi berlangsung ke arah balik (larutan lewat jenuh; akan terjadi pengendapan)
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.7 — Pengendapan Mg(OH)₂</div>
+                <p>Langkah pertama dalam pembuatan logam magnesium adalah pengendapan Mg(OH)₂ dari air laut dengan penambahan kapur, Ca(OH)₂. Konsentrasi Mg²⁺(aq) dalam air laut adalah 0,0537 M. Apakah Mg(OH)₂ akan mengendap ketika Ca(OH)₂ ditambahkan secukupnya untuk memberikan [OH⁻] = 0,0010 M?</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    $$ Q = [\text{Mg}^{2+}][\text{OH}^-]^2 = (0{,}0537)(0{,}0010)^2 = 5{,}4 \times 10^{-8} $$
+                    Karena Q lebih besar dari K<sub>sp</sub> ($8{,}9 \times 10^{-12}$), Mg(OH)₂ akan mengendap.
+                </div>
+            </div>
+
+            <h3>Efek Ion Senama</h3>
+            <p>
+                Dibandingkan dengan air murni, kelarutan suatu senyawa ionik lebih kecil dalam larutan
+                berair yang mengandung ion senama (ion yang juga dihasilkan oleh pelarutan senyawa ionik
+                tersebut). Ini adalah contoh fenomena yang dikenal sebagai <strong>efek ion senama</strong>,
+                yang merupakan konsekuensi dari hukum aksi massa yang dapat dijelaskan menggunakan prinsip
+                Le Châtelier. Perhatikan pelarutan perak iodida:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{AgI}(s) \rightleftharpoons \text{Ag}^+(aq) + \text{I}^-(aq) $$
+            </p>
+            <p>
+                Kesetimbangan kelarutan ini dapat digeser ke kiri dengan penambahan ion perak(I) atau ion
+                iodida, menghasilkan pengendapan AgI dan menurunkan konsentrasi Ag⁺ dan I⁻ yang terlarut.
+                Dalam larutan yang sudah mengandung salah satu ion ini, lebih sedikit AgI yang dapat
+                larut dibandingkan dalam larutan tanpa ion-ion tersebut.
+            </p>
+        </section>
+
+        <!-- ================= 15.2 ASAM DAN BASA LEWIS ================= -->
+        <section id="sub-15-2">
+            <h2>15.2 Asam dan Basa Lewis</h2>
+
+            <div class="learning-objectives">
+                <h4>Tujuan Pembelajaran</h4>
+                <ul>
+                    <li>Mendefinisikan asam dan basa Lewis.</li>
+                    <li>Mengidentifikasi asam dan basa Lewis dalam reaksi kimia.</li>
+                    <li>Menjelaskan pembentukan ion kompleks melalui reaksi asam-basa Lewis.</li>
+                </ul>
+            </div>
+
+            <p>
+                Konsep asam dan basa telah berkembang sepanjang sejarah kimia. Model Arrhenius
+                mendefinisikan asam sebagai zat yang menghasilkan ion H⁺ dalam air dan basa sebagai zat yang
+                menghasilkan ion OH⁻. Model Brønsted-Lowry memperluas definisi ini dengan menyatakan bahwa
+                asam adalah donor proton (H⁺) dan basa adalah akseptor proton. Namun, kedua model ini masih
+                terbatas pada reaksi yang melibatkan transfer proton.
+            </p>
+            <p>
+                Pada tahun 1923, Gilbert N. Lewis mengusulkan definisi yang lebih umum dan mencakup lebih
+                banyak reaksi. Menurut <strong>teori asam-basa Lewis</strong>:
+            </p>
+            <div class="highlight-box">
+                <strong>Asam Lewis</strong> adalah spesi yang dapat menerima pasangan elektron (akseptor pasangan elektron).<br>
+                <strong>Basa Lewis</strong> adalah spesi yang dapat menyumbangkan pasangan elektron (donor pasangan elektron).
+            </div>
+            <p>
+                Definisi Lewis ini sangat kuat karena tidak bergantung pada keberadaan proton. Reaksi
+                asam-basa Lewis melibatkan pembentukan ikatan kovalen koordinasi (dative), di mana basa
+                Lewis menyumbangkan pasangan elektronnya untuk berbagi dengan asam Lewis.
+            </p>
+
+            <h3>Contoh Reaksi Asam-Basa Lewis</h3>
+            <p>
+                Salah satu contoh klasik adalah reaksi antara amonia (NH₃) dan boron trifluorida (BF₃).
+                Amonia memiliki pasangan elektron bebas pada atom nitrogen, sehingga dapat bertindak sebagai
+                basa Lewis. Boron trifluorida memiliki atom boron dengan orbital kosong, sehingga dapat
+                bertindak sebagai asam Lewis.
+            </p>
+            <p style="text-align:center;">
+                $$ \text{NH}_3 + \text{BF}_3 \rightarrow \text{H}_3\text{N}{-}\text{BF}_3 $$
+            </p>
+            <p>
+                Dalam reaksi ini, nitrogen menyumbangkan pasangan elektron bebasnya kepada boron, membentuk
+                ikatan kovalen koordinasi. Produk yang terbentuk adalah adisi asam-basa Lewis.
+            </p>
+            <p>
+                Contoh lain yang penting adalah pembentukan <strong>ion kompleks</strong>. Ketika ion
+                logam transisi seperti Fe³⁺ bereaksi dengan ligan seperti ion tiosianat (SCN⁻) atau air,
+                ion logam bertindak sebagai asam Lewis (akseptor pasangan elektron) dan ligan bertindak
+                sebagai basa Lewis (donor pasangan elektron).
+            </p>
+            <p style="text-align:center;">
+                $$ \text{Fe}^{3+} + 6\text{SCN}^- \rightleftharpoons [\text{Fe(SCN)}_6]^{3-} $$
+            </p>
+            <p>
+                Reaksi ini menghasilkan warna merah darah yang khas dan sering digunakan dalam uji
+                identifikasi ion besi(III).
+            </p>
+
+            <h3>Asam dan Basa Lewis dalam Konteks Biologis dan Industri</h3>
+            <p>
+                Konsep asam-basa Lewis memiliki aplikasi luas. Dalam biokimia, banyak enzim bekerja dengan
+                bertindak sebagai asam atau basa Lewis. Misalnya, ion logam seperti Zn²⁺ dalam enzim
+                karbonat anhidrase bertindak sebagai asam Lewis untuk mengaktifkan molekul air sehingga
+                dapat menyerang CO₂.
+            </p>
+            <p>
+                Dalam industri, katalis asam Lewis seperti AlCl₃ digunakan dalam reaksi Friedel-Crafts untuk
+                alkilasi dan asilasi senyawa aromatik. AlCl₃ bertindak sebagai asam Lewis dengan menerima
+                pasangan elektron dari gugus halida, membentuk karbokation yang reaktif.
+            </p>
+            <div class="highlight-box">
+                <strong>Ringkasan:</strong> Teori asam-basa Lewis memperluas konsep asam dan basa melampaui
+                transfer proton, mencakup reaksi yang melibatkan transfer pasangan elektron. Definisi ini
+                sangat penting untuk memahami pembentukan ion kompleks, katalisis, dan banyak proses
+                biokimia.
+            </div>
+        </section>
+
+        <!-- ================= 15.3 KESETIMBANGAN KOPEL ================= -->
+        <section id="sub-15-3">
+            <h2>15.3 Kesetimbangan Kopel</h2>
+
+            <div class="learning-objectives">
+                <h4>Tujuan Pembelajaran</h4>
+                <ul>
+                    <li>Menjelaskan contoh sistem yang melibatkan dua (atau lebih) kesetimbangan kimia yang terkopel.</li>
+                    <li>Menghitung konsentrasi reaktan dan produk untuk sistem kesetimbangan kopel.</li>
+                </ul>
+            </div>
+
+            <p>
+                Seperti yang telah dibahas dalam bab-bab sebelumnya tentang kesetimbangan,
+                <strong>kesetimbangan kopel</strong> melibatkan dua atau lebih reaksi kimia terpisah yang
+                berbagi satu atau lebih reaktan atau produk. Bagian dari bab ini akan membahas kesetimbangan
+                kelarutan yang terkopel dengan reaksi asam-basa dan pembentukan kompleks.
+            </p>
+
+            <h3>Kopling Kesetimbangan Kelarutan dan Asam-Basa</h3>
+            <p>
+                Contoh yang relevan secara lingkungan yang menggambarkan kopling kesetimbangan kelarutan dan
+                asam-basa adalah dampak pengasaman laut terhadap kesehatan terumbu karang. Terumbu karang
+                dibangun di atas kerangka kalsium karbonat yang sukar larut yang diekskresikan oleh koloni
+                karang (invertebrata laut kecil). Kesetimbangan pelarutan yang relevan adalah:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{CaCO}_3(s) \rightleftharpoons \text{Ca}^{2+}(aq) + \text{CO}_3^{2-}(aq) \qquad K_{sp} = 8{,}7 \times 10^{-9} $$
+            </p>
+            <p>
+                Meningkatnya konsentrasi karbon dioksida atmosfer berkontribusi pada peningkatan keasaman
+                air laut akibat pelarutan, hidrolisis, dan ionisasi asam dari karbon dioksida:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{CO}_2(g) \rightleftharpoons \text{CO}_2(aq) $$
+                $$ \text{CO}_2(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{H}_2\text{CO}_3(aq) $$
+                $$ \text{H}_2\text{CO}_3(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{HCO}_3^-(aq) + \text{H}_3\text{O}^+(aq) \qquad K_{a1} = 4{,}3 \times 10^{-7} $$
+                $$ \text{HCO}_3^-(aq) + \text{H}_2\text{O}(l) \rightleftharpoons \text{CO}_3^{2-}(aq) + \text{H}_3\text{O}^+(aq) \qquad K_{a2} = 4{,}7 \times 10^{-11} $$
+            </p>
+            <p>
+                Inspeksi kesetimbangan ini menunjukkan bahwa ion karbonat terlibat dalam pelarutan kalsium
+                karbonat dan hidrolisis asam ion bikarbonat. Menggabungkan persamaan pelarutan dengan
+                kebalikan dari persamaan hidrolisis asam menghasilkan:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{CaCO}_3(s) + \text{H}_3\text{O}^+(aq) \rightleftharpoons \text{Ca}^{2+}(aq) + \text{HCO}_3^-(aq) + \text{H}_2\text{O}(l) \qquad K = \frac{K_{sp}}{K_{a2}} = 180 $$
+            </p>
+            <p>
+                Konstanta kesetimbangan untuk reaksi netto ini jauh lebih besar daripada K<sub>sp</sub>
+                kalsium karbonat, menunjukkan bahwa kelarutannya meningkat secara nyata dalam larutan asam.
+                Ketika kadar karbon dioksida di atmosfer meningkat dan meningkatkan keasaman air laut,
+                kerangka kalsium karbonat terumbu karang menjadi lebih rentan terhadap pelarutan dan
+                akibatnya kurang sehat.
+            </p>
+
+            <h3>Pembentukan Rongga Gigi: Contoh Kesetimbangan Kopel</h3>
+            <p>
+                Peningkatan drastis kelarutan seiring dengan meningkatnya keasaman seperti yang dijelaskan
+                di atas untuk kalsium karbonat adalah tipikal untuk garam yang mengandung anion basa
+                (misalnya karbonat, fluorida, hidroksida, sulfida). Contoh umum lainnya adalah pembentukan
+                rongga gigi pada enamel gigi. Komponen mineral utama enamel adalah kalsium hidroksiapatit,
+                senyawa ionik yang sukar larut yang kesetimbangan pelarutannya adalah:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{Ca}_5(\text{PO}_4)_3\text{OH}(s) \rightleftharpoons 5\text{Ca}^{2+}(aq) + 3\text{PO}_4^{3-}(aq) + \text{OH}^-(aq) $$
+            </p>
+            <p>
+                Senyawa ini melarut menghasilkan dua ion basa yang berbeda: ion fosfat tribasa dan ion
+                hidroksida monobasa. Dari kedua produksi basa tersebut, hidroksida tentu saja jauh lebih
+                kuat (ini adalah basa terkuat yang dapat eksis dalam larutan berair), sehingga menjadi
+                faktor dominan yang memberikan senyawa kelarutan bergantung asam. Rongga gigi terbentuk
+                ketika limbah asam dari bakteri yang tumbuh di permukaan gigi mempercepat pelarutan enamel
+                gigi dengan bereaksi sempurna dengan basa kuat hidroksida, menggeser kesetimbangan
+                kelarutan hidroksiapatit ke kanan.
+            </p>
+            <p>
+                Beberapa pasta gigi dan obat kumur mengandung NaF atau SnF₂ yang ditambahkan untuk membuat
+                enamel lebih tahan asam dengan mengganti basa kuat hidroksida dengan basa lemah fluorida:
+            </p>
+            <p style="text-align:center;">
+                $$ \text{NaF} + \text{Ca}_5(\text{PO}_4)_3\text{OH} \rightleftharpoons \text{Ca}_5(\text{PO}_4)_3\text{F} + \text{Na}^+ + \text{OH}^- $$
+            </p>
+            <p>
+                Ion fluorida sebagai basa lemah hanya bereaksi sebagian dengan limbah asam bakteri,
+                menghasilkan pergeseran yang kurang ekstensif dalam kesetimbangan kelarutan dan
+                meningkatkan ketahanan terhadap pelarutan asam.
+            </p>
+
+            <h3>Kopling dengan Pembentukan Ion Kompleks</h3>
+            <p>
+                Kelarutan senyawa ionik juga dapat meningkat ketika pelarutan dikopel dengan pembentukan
+                ion kompleks. Sebagai contoh, aluminium hidroksida larut dalam larutan natrium hidroksida
+                atau basa kuat lainnya karena pembentukan ion kompleks Al(OH)₄⁻.
+            </p>
+            <p style="text-align:center;">
+                $$ \text{Al(OH)}_3(s) \rightleftharpoons \text{Al}^{3+}(aq) + 3\text{OH}^-(aq) \qquad K_{sp} = 2 \times 10^{-32} $$
+                $$ \text{Al}^{3+}(aq) + 4\text{OH}^-(aq) \rightleftharpoons \text{Al(OH)}_4^-(aq) \qquad K_f = 1{,}1 \times 10^{33} $$
+                $$ \text{Netto: } \text{Al(OH)}_3(s) + \text{OH}^-(aq) \rightleftharpoons \text{Al(OH)}_4^-(aq) \qquad K = K_{sp} \times K_f = 22 $$
+            </p>
+            <p>
+                Seperti yang ditunjukkan oleh nilai K yang relatif besar untuk reaksi netto, mengkopel
+                pembentukan kompleks dengan pelarutan secara drastis meningkatkan kelarutan Al(OH)₃.
+            </p>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.15 — Peningkatan Kelarutan dalam Larutan Asam</div>
+                <p>Hitung dan bandingkan kelarutan molar aluminium hidroksida, Al(OH)₃, yang dilarutkan dalam (a) air murni dan (b) buffer yang mengandung 0,100 M asam asetat dan 0,100 M natrium asetat.</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    (a) Kelarutan molar aluminium hidroksida dalam air dihitung hanya dengan mempertimbangkan kesetimbangan pelarutan:
+                    $$ \text{Al(OH)}_3(s) \rightleftharpoons \text{Al}^{3+}(aq) + 3\text{OH}^-(aq) \qquad K_{sp} = 2 \times 10^{-32} $$
+                    $$ \text{kelarutan molar dalam air} = [\text{Al}^{3+}] = \sqrt[4]{\frac{2 \times 10^{-32}}{27}} = 5 \times 10^{-9}\ \text{M} $$
+                    (b) Konsentrasi ion hidroksida larutan buffer dihitung dengan persamaan Henderson-Hasselbalch:
+                    $$ \text{pH} = \text{p}K_a + \log\frac{[\text{CH}_3\text{COO}^-]}{[\text{CH}_3\text{COOH}]} = 4{,}74 + \log\frac{0{,}100}{0{,}100} = 4{,}74 $$
+                    Pada pH ini, konsentrasi ion hidroksida adalah:
+                    $$ \text{pOH} = 14{,}00 - 4{,}74 = 9{,}26 \implies [\text{OH}^-] = 10^{-9{,}26} = 5{,}5 \times 10^{-10}\ \text{M} $$
+                    Kelarutan Al(OH)₃ dalam buffer ini kemudian dihitung dari ekspresi hasil kali kelarutannya:
+                    $$ \text{kelarutan molar dalam buffer} = [\text{Al}^{3+}] = \frac{K_{sp}}{[\text{OH}^-]^3} = \frac{2 \times 10^{-32}}{(5{,}5 \times 10^{-10})^3} = 1{,}2 \times 10^{-4}\ \text{M} $$
+                    Dibandingkan dengan air murni, kelarutan aluminium hidroksida dalam buffer yang sedikit asam ini sekitar sepuluh juta kali lebih besar (meskipun masih relatif rendah).
+                </div>
+            </div>
+
+            <div class="example-box">
+                <div class="example-title">Contoh 15.16 — Kesetimbangan Berganda</div>
+                <p>Perak halida yang tidak terpapar dihilangkan dari film fotografi ketika bereaksi dengan natrium tiosulfat (Na₂S₂O₃, disebut hipo) untuk membentuk ion kompleks Ag(S₂O₃)₂³⁻. Berapa massa Na₂S₂O₃ yang diperlukan untuk menyiapkan 1,00 L larutan yang akan melarutkan 1,00 g AgBr melalui pembentukan Ag(S₂O₃)₂³⁻?</p>
+                <div class="solution">
+                    <strong>Penyelesaian:</strong><br>
+                    Dua kesetimbangan terlibat ketika perak bromida larut dalam larutan tiosulfat berair:
+                    <br><br>
+                    <em>Pelarutan:</em> $\text{AgBr}(s) \rightleftharpoons \text{Ag}^+(aq) + \text{Br}^-(aq)$ &nbsp; $K_{sp} = 5{,}0 \times 10^{-13}$<br>
+                    <em>Kompleksasi:</em> $\text{Ag}^+(aq) + 2\text{S}_2\text{O}_3^{2-}(aq) \rightleftharpoons \text{Ag(S}_2\text{O}_3)_2^{3-}(aq)$ &nbsp; $K_f = 4{,}7 \times 10^{13}$
+                    <br><br>
+                    Menggabungkan kedua persamaan kesetimbangan menghasilkan:
+                    $$ \text{AgBr}(s) + 2\text{S}_2\text{O}_3^{2-}(aq) \rightleftharpoons \text{Ag(S}_2\text{O}_3)_2^{3-}(aq) + \text{Br}^-(aq) \qquad K = K_{sp} \times K_f = 24 $$
+                    Konsentrasi bromida yang dihasilkan dari pelarutan 1,00 g AgBr dalam 1,00 L larutan adalah:
+                    $$ [\text{Br}^-] = \frac{1{,}00\ \text{g AgBr} \times \frac{1\ \text{mol AgBr}}{187{,}77\ \text{g/mol}} \times \frac{1\ \text{mol Br}^-}{1\ \text{mol AgBr}}}{1{,}00\ \text{L}} = 0{,}00532\ \text{M} $$
+                    Stoikiometri kesetimbangan pelarutan menunjukkan konsentrasi ion perak berair yang sama akan dihasilkan, 0,00532 M, dan nilai K<sub>f</sub> yang sangat besar menunjukkan bahwa hampir semua ion perak akan dikonversi menjadi ion kompleks:
+                    $$ [\text{Ag(S}_2\text{O}_3)_2^{3-}] = 0{,}00532\ \text{M} $$
+                    Menata ulang ekspresi K untuk persamaan kesetimbangan gabungan dan menyelesaikan konsentrasi ion tiosulfat:
+                    $$ [\text{S}_2\text{O}_3^{2-}] = \frac{[\text{Ag(S}_2\text{O}_3)_2^{3-}][\text{Br}^-]}{K} = \frac{(0{,}00532)(0{,}00532)}{24} = 0{,}0011\ \text{M} $$
+                    Akhirnya, massa total Na₂S₂O₃ yang diperlukan adalah:
+                    $$ \text{Massa Na}_2\text{S}_2\text{O}_3 = \frac{0{,}00532\ \text{mol Ag(S}_2\text{O}_3)_2^{3-}}{1{,}00\ \text{L}} \times \frac{2\ \text{mol S}_2\text{O}_3^{2-}}{1\ \text{mol Ag(S}_2\text{O}_3)_2^{3-}} \times \frac{1\ \text{mol Na}_2\text{S}_2\text{O}_3}{1\ \text{mol S}_2\text{O}_3^{2-}} \times \frac{158{,}1\ \text{g Na}_2\text{S}_2\text{O}_3}{1\ \text{mol Na}_2\text{S}_2\text{O}_3} = 1{,}68\ \text{g} $$
+                    Ditambah massa Na₂S₂O₃ yang tersisa sebagai ion tiosulfat bebas:
+                    $$ \frac{0{,}0011\ \text{mol S}_2\text{O}_3^{2-}}{1{,}00\ \text{L}} \times \frac{1\ \text{mol Na}_2\text{S}_2\text{O}_3}{1\ \text{mol S}_2\text{O}_3^{2-}} \times \frac{158{,}1\ \text{g Na}_2\text{S}_2\text{O}_3}{1\ \text{mol Na}_2\text{S}_2\text{O}_3} = 0{,}17\ \text{g} $$
+                    Massa total Na₂S₂O₃ yang diperlukan adalah sekitar 1,85 g.
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Kesimpulan:</strong> Kesetimbangan kopel menunjukkan bagaimana dua atau lebih reaksi
+                kesetimbangan yang berbagi spesi yang sama dapat saling memengaruhi. Ketika pelarutan suatu
+                senyawa dikopel dengan reaksi asam-basa atau pembentukan kompleks, kelarutannya dapat
+                berubah secara dramatis. Pemahaman tentang kesetimbangan kopel sangat penting untuk
+                menjelaskan fenomena alam seperti pengasaman laut dan pembentukan rongga gigi, serta untuk
+                merancang proses industri seperti pengolahan air dan pemurnian logam.
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <div class="footer">
+            <p>
+                Materi diterjemahkan dan diadaptasi dari <a href="https://openstax.org/books/chemistry-atoms-first-2e/pages/15-introduction" target="_blank" rel="noopener">OpenStax Chemistry: Atoms First 2e, Bab 15</a>.
+                <br>
+                Lisensi Creative Commons Attribution-NonCommercial-ShareAlike 4.0.
+            </p>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk navigasi aktif -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.subchapter-nav a');
+            const sections = document.querySelectorAll('section[id^="sub-"]');
+
+            function updateActiveNav() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 120;
+                    if (window.scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav();
+
+            // Smooth scroll untuk link navigasi
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
